@@ -1,0 +1,326 @@
+@font-face {
+    font-family: "pixel font";
+    src: url("./assets/press-start-2p.ttf");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 104px;
+    color: #2c2216;
+    background-color: #f0d9ac;
+    background-image: url("./assets/farm-sunset.webp");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100%;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.farm-header {
+    border-bottom: 4px solid #493523;
+    background-color: #584226;
+    background-image: url("./assets/farm-scene.webp");
+    background-position: center 48%;
+    background-size: cover;
+}
+
+.farm-header-content {
+    min-height: 214px;
+    max-width: 930px;
+    margin: 0 auto;
+    padding: 91px 24px 24px;
+}
+
+h1,
+h2,
+h3,
+button[type="submit"] {
+    font-family: "pixel font", monospace;
+    font-weight: normal;
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: #ffe9ae;
+    font-size: 46px;
+    line-height: 1.24;
+    text-shadow: 3px 3px #312617, -2px -2px #312617;
+}
+
+.farm-header p {
+    width: fit-content;
+    margin: 0;
+    padding: 3px 9px;
+    color: #fff2d6;
+    background-color: #302619;
+}
+
+.journal {
+    max-width: 1030px;
+    margin: 0 auto;
+    padding: 30px 24px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.journal-section {
+    min-width: 0;
+    border: 3px solid #51391f;
+    box-shadow: 4px 4px #584226;
+}
+
+.new-note-section {
+    flex: 2;
+    background-color: #faebce;
+}
+
+.saved-notes-section {
+    flex: 3;
+    background-color: #f1dfbd;
+}
+
+.journal-section h2 {
+    margin: 0;
+    padding: 12px 15px;
+    border-bottom: 3px solid #51391f;
+    background-color: #46523a;
+    color: #fff1c8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#crop-catalog-message {
+    margin: 0 16px;
+    color: #634b36;
+    font-size: 14px;
+}
+
+#crop-catalog-message:not(:empty) {
+    margin-top: 12px;
+}
+
+form {
+    padding: 16px;
+}
+
+.field {
+    display: block;
+    margin-bottom: 11px;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea,
+button {
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+input[type="checkbox"] {
+    accent-color: #3e5730;
+}
+
+.field input,
+.field select,
+.field textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 7px;
+    border: 2px solid #8a6743;
+    border-radius: 0;
+    background-color: #fff9e7;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.money-input {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    border: 2px solid #8a6743;
+    background-color: #fff9e7;
+}
+
+.money-input input {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+.money-input > span {
+    padding-right: 5px;
+    color: #59412c;
+    font-size: 12px;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 10px;
+    padding: 3px 7px 7px;
+    border: 2px solid #9d774f;
+    font-size: 14px;
+}
+
+fieldset label {
+    display: inline-block;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+.form-metrics {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+.form-metrics .field {
+    flex: 1;
+    min-width: 0;
+}
+
+#notes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+}
+
+#notes-container > p {
+    margin: 0;
+}
+
+.note-item,
+.note-edit-form {
+    min-width: 0;
+    border: 2px solid #8a6544;
+    background-color: #fff6dd;
+}
+
+.note-item {
+    padding: 12px 14px;
+    border-left-width: 6px;
+    overflow-wrap: anywhere;
+}
+
+.note-season {
+    padding: 0 5px;
+    border: 1px solid #8a6544;
+    font-size: 12px;
+}
+
+.note-item[data-season="spring"] {
+    border-left-color: #60834c;
+}
+.note-season[data-season="spring"] {
+    border-color: #60834c;
+    background-color: #cfdfb3;
+}
+
+.note-item[data-season="summer"] {
+    border-left-color: #b57d2e;
+}
+.note-season[data-season="summer"] {
+    border-color: #b57d2e;
+    background-color: #f0d894;
+}
+
+.note-item[data-season="fall"] {
+    border-left-color: #aa6046;
+}
+.note-season[data-season="fall"] {
+    border-color: #aa6046;
+    background-color: #f0c2a8;
+}
+
+.note-item[data-season="winter"] {
+    border-left-color: #607e94;
+}
+.note-season[data-season="winter"] {
+    border-color: #607e94;
+    background-color: #d7e5ed;
+}
+
+.note-heading,
+.note-seasons,
+.note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+}
+
+.note-heading {
+    justify-content: space-between;
+}
+
+.note-heading h3 {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.note-heading img {
+    vertical-align: middle;
+    image-rendering: pixelated;
+}
+
+.note-meta,
+.note-observation {
+    margin: 6px 0 0;
+    color: #59412c;
+    font-size: 14px;
+}
+
+.note-observation {
+    white-space: pre-wrap;
+}
+
+.note-money {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    font-size: 13px;
+}
+
+.note-profit {
+    padding: 1px 5px;
+    background-color: #dce6bf;
+    color: #294223;
+}
+
+.note-actions {
+    margin-top: 10px;
+}
+
+button {
+    padding: 5px 8px;
+    border: 2px solid #8a6743;
+    border-radius: 0;
+    background-color: #f0dfba;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    padding: 11px 12px;
+    border-color: #283923;
+    box-shadow: 3px 3px #283923;
+    background-color: #486038;
+    color: #fff1c8;
+    font-size: 11px;
+}
+

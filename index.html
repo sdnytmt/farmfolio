@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>farmfolio</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/script.js"></script>
+</head>
+<body>
+    <header class="farm-header">
+        <div class="farm-header-content">
+            <h1>farmfolio</h1>
+            <p>журнал наблюдения за культурами stardew valley</p>
+        </div>
+    </header>
+
+    <main class="journal">
+        <section class="journal-section new-note-section">
+            <h2>новая заметка</h2>
+            <p id="crop-catalog-message" role="status"></p>
+            <form id="note-form">
+                <button type="submit">добавить</button>
+            </form>
+        </section>
+
+        <section class="journal-section saved-notes-section">
+            <h2>мои подопытные</h2>
+            <div id="notes-container">
+                <p>пока что нет заметок</p>
+            </div>
+        </section>
+    </main>
+
+    <datalist id="crop-options"></datalist>
+
+    <template id="note-fields-template">
+        <label class="field">
+            название культуры
+            <input name="crop-name" type="text" list="crop-options"
+                placeholder="начни вводить..." required>
+        </label>
+
+        <label class="field">
+            качество урожая
+            <select name="quality">
+                <option value="normal">обычное</option>
+                <option value="silver">серебряное</option>
+                <option value="gold">золотое</option>
+                <option value="iridium">иридиевое</option>
+            </select>
+        </label>
+
+        <fieldset>
+            <legend>сезоны</legend>
+            <label><input type="checkbox" name="seasons" value="spring"> весна</label>
+            <label><input type="checkbox" name="seasons" value="summer"> лето</label>
+            <label><input type="checkbox" name="seasons" value="fall"> осень</label>
+            <label><input type="checkbox" name="seasons" value="winter"> зима</label>
+        </fieldset>
+
+        <div class="form-metrics">
+            <label class="field">
+                дней роста
+                <input name="growth-days" type="number" min="1">
+            </label>
+            <label class="field">
+                цена семян
+                <span class="money-input">
+                    <input name="expense" type="number" min="0">
+                    <span>зол.</span>
+                </span>
+            </label>
+            <label class="field">
+                выручка
+                <span class="money-input">
+                    <input name="revenue" type="number" min="0">
+                    <span>зол.</span>
+                </span>
+            </label>
+        </div>
+
+        <label class="field">
+            наблюдения
+            <textarea name="observations" rows="2"></textarea>
+        </label>
+    </template>
+</body>
+</html>
